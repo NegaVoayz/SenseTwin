@@ -34,4 +34,10 @@ SOURCES = (
         "12e747e6ac31740ed6aabeafa0ec225157f7be804b5e05b0bfe0a2e89cded9e3",
         68973327, "0.8.0.post1.dev43",
     ),
+    Source(
+        "Newton", "thrid-party/newton", "newton-physics/newton",
+        "713fecdc41caf0c9d726f5c016939f36e66e3dff",
+        "8eb21a5f37c216fb49d15815f0bff741fd9aae3ae05c9881c5247871a6a3f45c",
+        10951900,
+    ),
 )

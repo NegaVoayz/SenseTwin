@@ -242,11 +242,24 @@ def test_dependency_pins_follow_v3_contracts() -> None:
         "isaaclab_ppisp"
     )
     assert pin_for("newton").specifier == "==1.6.1"
+    assert pin_for("newton").editable == "thrid-party/newton"
     assert pin_for("ovrtx").specifier == "==0.6.0.1791947691"
     assert pin_for("ovstage").specifier == "==0.3.0.1791986420"
     assert pin_for("isaaclab_newton").extras == ()
     assert pin_for("isaaclab_ov").extras == ()
     assert pin_for("isaaclab_visualizers").extras == ()
+
+
+def test_newton_source_pin_matches_fixed_archive() -> None:
+    from sensetwin.sim.install.source_pins import SOURCES
+
+    newton = next(source for source in SOURCES if source.name == "Newton")
+    assert newton.repository == "newton-physics/newton"
+    assert newton.revision == "713fecdc41caf0c9d726f5c016939f36e66e3dff"
+    assert newton.sha256 == (
+        "8eb21a5f37c216fb49d15815f0bff741fd9aae3ae05c9881c5247871a6a3f45c"
+    )
+    assert newton.size == 10951900
 
 
 def test_all_declared_upstream_symbols_resolve() -> None:

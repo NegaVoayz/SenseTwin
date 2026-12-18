@@ -54,15 +54,15 @@ _STACK_PINS: tuple[Pin, ...] = (
         dist="newton",
         imports=("newton",),
         specifier="==1.6.1",
-        source=STACK,
+        source=ANY,
         why=(
             "IsaacLab v3's Newton, for the coupled-solver framework it carries (docs/sim/physics.md). "
-            "isaaclab_newton pins newton[sim]==1.2.1, which is the pair it declares and not the pair this framework "
-            "runs: the vendored v3 sources already use the 1.6 names (`ModelFlags`, `joint_target_q`), so the 1.5 "
-            "renames need no bridge"
+            "The fixed v1.6.1 source under thrid-party/newton is installed editable so VBD kernel work can be "
+            "developed without replacing the validated runtime stack"
         ),
         tier=Tier.STACK,
         extras=("sim",),
+        editable="thrid-party/newton",
         features=(
             _f("newton", "ModelBuilder", "the builder the MODEL_INIT hooks write per-shape settings to"),
             _f("newton", "ShapeFlags", "the hydroelastic flag has no USD schema, so it is set here"),

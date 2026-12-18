@@ -10,6 +10,8 @@ Installation metadata has its own low-level seam: `sim.upstream` resolves third-
 
 The simulation stack targets IsaacLab 3.0.0. `sim.upstream` registers `sensetwin` as a Warp-native implementation source before the upstream manager environment adapts a task configuration. This is an origin declaration, not a second implementation: SenseTwin MDP terms already write Warp arrays and must not be mistaken for Torch terms looking for an IsaacLab twin.
 
+Newton is a fixed editable source dependency under `thrid-party/newton`. `sim.install.source_pins` records the upstream repository, commit and archive checksum; `sim.install.pins_stack` installs that checkout while keeping the 1.6.1 compatibility contract. The source receipt is the provenance boundary, and solver-kernel changes stay inside Newton rather than leaking into the environment adapters.
+
 OVRTX rendering uses IsaacLab's native per-camera render data, RGB-D products and batched submission. SenseTwin adds the cross-process RTX lifecycle guard, bounded synchronous step, and a narrow lookup bridge for IsaacLab's private renderer registry. Render-product creation, camera routing, and submission stay with IsaacLab.
 
 PPISP remains an optional backend capability rather than a Kit dependency. The newton-warp and OVRTX paths both consume IsaacLab's `CameraCfg.isp_cfg`; camera calibration and the sensor-only dataset boundary belong to the sensors and recording modules.

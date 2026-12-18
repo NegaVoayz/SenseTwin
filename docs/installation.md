@@ -30,6 +30,8 @@ The optional RTX runtime pairs OVRTX 0.6 with OVStage 0.3. The installer resolve
 
 IsaacLab PPISP 0.3.1 is installed from the same vendored source tree. It is the optional camera ISP stage used to turn HDR scene radiance into the LDR RGB signal a calibrated camera provides.
 
+Newton 1.6.1 is installed editable from the fixed `thrid-party/newton` source archive at commit `713fecdc41caf0c9d726f5c016939f36e66e3dff`. The installer verifies the archive receipt before using the checkout and keeps the validated Warp/MuJoCo/runtime pins unchanged. This gives VBD kernel work a stable local source tree while preserving the wheel version as the compatibility baseline.
+
 Multi-view OVRTX rendering uses IsaacLab 3.0.0's native per-camera render data, RGB-D products and `render_batch()` submission. SenseTwin bounds synchronous steps, serializes RTX context creation and destruction across processes, and provides the config-to-renderer lookup needed for scene reload.
 
 Every environment build first validates its physics, renderer, visualizer, PPISP capability and kitless module boundary without starting a GPU runtime. The preflight uses a copy of the task config, so automatic launcher placeholders are resolved for validation without changing the config the run subsequently builds.
